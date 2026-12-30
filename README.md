@@ -46,4 +46,6 @@ Not sure? Report it here, and we'll find out.
 
 [All Rights Reserved](LICENSE.txt). You may play with it, show it in videos, and include it unchanged in a modpack that credits it, but not share it in other ways or publish changed versions.
 
+One function is adapted from MIT-licensed code by MJP: see [CREDITS.txt](CREDITS.txt).
+
 It was made with a lot of help from an AI assistant.

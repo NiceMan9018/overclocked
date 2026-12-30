@@ -11,7 +11,8 @@ vec3 widened(vec3 c) {
     return c / max(1.0 - brightness(c), 1.0e-3);
 }
 
-// Last frame's picture between its pixels, sharp (Catmull-Rom in five taps, Jimenez 2016).
+// Last frame's picture between its pixels, sharp: Catmull-Rom after MJP's SampleTextureCatmullRom (MIT license, see
+// CREDITS.txt; https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1), without the corners (Jimenez 2016).
 vec3 earlier(vec2 place) {
     vec2 at = place * frame.resolution;
     vec2 middle = floor(at - 0.5) + 0.5;

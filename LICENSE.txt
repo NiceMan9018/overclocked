@@ -1,6 +1,6 @@
 Overclocked - shader pack for Aetherion Core
 Copyright (c) 2026 NiceMan9018. All Rights Reserved, except for what is
-allowed here.
+allowed here. One function is by someone else, see CREDITS.txt.
 
 YOU MAY
 - download this shader pack from its official pages and use it in your own
