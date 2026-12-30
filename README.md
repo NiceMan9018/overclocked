@@ -5,7 +5,7 @@ A shader pack for [Aetherion Core](https://github.com/NiceMan9018/aetherion-core
 ![Overclocked at sunset, in both of its modes](docs/overclocked.jpg)
 *Similarities on the left, Horizons on the right.*
 
-> **In development.** There is no release yet.
+> **Early test version.** Get the zip from the [releases page](../../releases).
 
 **It only works with Aetherion Core.** It is written in Aetherion's own format, so Iris and OptiFine can't load it.
 
@@ -22,7 +22,7 @@ In our tests at 1080p on an NVIDIA RTX 4050 it ran about three times as fast as 
 
 ## Install
 
-1. Install Aetherion Core, without Sodium, Embeddium, Iris or Oculus.
+1. Install [Aetherion Core](https://github.com/NiceMan9018/aetherion-core/releases) 0.1.0-beta or newer, without Sodium, Embeddium, Iris or Oculus.
 2. Put `Overclocked.zip` into the `shaderpacks` folder, still zipped. Please use the zip from the releases page, not GitHub's "Download ZIP".
 3. In the game, go to Options > Video Settings > Shaders and choose Overclocked Similarities or Overclocked Horizons.
 
@@ -48,4 +48,4 @@ Not sure? Report it here, and we'll find out.
 
 One function is adapted from MIT-licensed code by MJP: see [CREDITS.txt](CREDITS.txt).
 
-It was made with a lot of help from an AI assistant.
+Its code was written almost entirely by an AI assistant.
