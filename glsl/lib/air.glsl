@@ -64,8 +64,12 @@ vec3 throughAir(vec3 color, vec3 position) {
     } else if (frame.hasSky > 0.5) {
         float far = distance / loaded;
         // Haze, thicker in rain; and the end of the loaded world, hidden in the sky.
+        // Golden and thick in the evening, clear once the sun is down, thicker again at night.
         float dusk = duskAmount();
-        float haze = 1.0 - exp(-far * FOG_AMOUNT * (0.18 - 0.12 * dusk + 0.40 * (1.0 - dayAmount()) + 1.2 * frame.rain + far * (0.10 + 0.8 * dusk + far * (0.75 + 1.8 * frame.rain))));
+        float sunk = sunkAmount();
+        float night = 1.0 - smoothstep(-0.45, -0.15, frame.sunDirection.y);
+        float haze = 1.0 - exp(-far * FOG_AMOUNT * (0.18 - 0.12 * dusk + 0.40 * night + 1.2 * frame.rain
+                + far * (0.10 + 0.8 * dusk * (1.0 - 0.9 * sunk) + far * (0.75 * (1.0 - 0.6 * sunk * (1.0 - night)) + 1.8 * frame.rain))));
         float end = smoothstep(0.80, 0.99, length(position.xz) / frame.viewDistance);
         float outside = smoothstep(0.0, 0.5, frame.eyeLight.y);
         color = mix(color, airColor(direction), max(haze * outside, end * max(outside, 0.0)));

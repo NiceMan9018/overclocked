@@ -26,9 +26,12 @@ void main() {
 
     // Sunrise and sunset: gold around the sun, rose and violet away from it.
     float towards = clamp(dot(horizontal(direction), horizontal(frame.sunDirection)) * 0.5 + 0.5, 0.0, 1.0); // rounding may go below 0
-    vec3 low = mix(vec3(0.74, 0.36, 0.26), vec3(4.50, 1.26, 0.26), pow(towards, 2.5));
+    // The gold gets pale and dim when the sun is gone.
+    float sunk = sunkAmount();
+    vec3 low = mix(mix(vec3(0.74, 0.36, 0.26), vec3(0.46, 0.27, 0.25), sunk), mix(vec3(4.50, 1.26, 0.26), vec3(1.75, 0.80, 0.46), sunk), pow(towards, 2.5));
     vec3 high = mix(vec3(0.085, 0.085, 0.18), vec3(0.17, 0.155, 0.23), towards);
-    vec3 evening = mix(high, low, exp(-up * (1.0 + 13.0 * up))) * mix(0.05, 1.0, smoothstep(-0.17, 0.05, height));
+    high *= 1.0 - 0.3 * sunk;
+    vec3 evening = mix(high, low, exp(-up * (1.0 + 13.0 * up))) * mix(0.05, 1.0, smoothstep(-0.22, 0.05, height));
     sky = mix(sky, evening, duskAmount());
 
     // The glow around sun and moon.

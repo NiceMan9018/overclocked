@@ -47,7 +47,7 @@ void main() {
         rays = vec4(light * vec3(0.13, 0.25, 0.50) * sum * 0.008 * (0.3 + around), 1.0);
         return;
     }
-    float thick = 0.00030 + 0.00055 * duskAmount();
+    float thick = (0.00030 + 0.00055 * duskAmount()) * (1.0 - 0.95 * sunkAmount() * float(frame.sunIsLight > 0.5));
     // The sky's own colour has the light of all its air already.
     rays = vec4(light * sum * thick * around * (z == 1.0 ? 0.4 : 1.0), 1.0);
 }

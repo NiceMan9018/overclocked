@@ -20,6 +20,11 @@ float duskAmount() {
     return smoothstep(-0.20, -0.02, height) * (1.0 - smoothstep(0.04, 0.55, height));
 }
 
+// 0 in the golden hour, 1 once the sun touches the horizon and after that: the air loses its light then.
+float sunkAmount() {
+    return 1.0 - smoothstep(0.0, 0.15, frame.sunDirection.y);
+}
+
 // White sunlight after its way through the air, which is longer the lower the sun stands: blue is lost first.
 vec3 sunColor() {
     float air = 1.0 / (max(frame.sunDirection.y, 0.0) + 0.08);
