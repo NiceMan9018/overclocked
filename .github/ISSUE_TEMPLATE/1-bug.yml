@@ -1,0 +1,44 @@
+name: Something looks wrong or is slow
+description: With Overclocked only, not without a shader pack
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "What do you see?"
+      description: "And what did you expect? A screenshot (F2) or a short video helps a lot."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Mode"
+      options: ["Similarities", "Horizons", "Both"]
+    validations:
+      required: true
+  - type: dropdown
+    id: without
+    attributes:
+      label: "Does it also happen without a shader pack?"
+      options: ["No, only with Overclocked", "I don't know"]
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: "Where does it happen?"
+      description: "Place, time of day, weather and dimension, and which of Overclocked's settings you changed."
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: "Report"
+      description: "While you are in the world: Options > Video Settings > Copy report at the top right, then paste it here with Ctrl+V. It has no names, worlds or servers in it."
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: "Log"
+      description: "If Overclocked was switched off or did not load: drag the file logs/latest.log in here. It can contain your user name; take it out if you don't want it public."

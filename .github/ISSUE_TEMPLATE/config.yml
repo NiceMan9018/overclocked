@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: It also happens without Overclocked, or the game crashes
+    url: https://github.com/NiceMan9018/aetherion-core/issues/new/choose
+    about: Then it is about the engine. Please report it to Aetherion Core.

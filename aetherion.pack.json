@@ -1,0 +1,207 @@
+{
+  "format": 2,
+  "name": "Overclocked",
+  "description": "Soft, colourful light at high frame rates. Only for Aetherion.",
+  "modes": {
+    "similarities": {"name": "Overclocked Similarities"},
+    "horizons": {"name": "Overclocked Horizons"}
+  },
+  "options": {
+    "LIGHT_RAYS": {
+      "page": "Light", "label": "Light rays", "values": [0, 1, 2, 3], "labels": ["Off", "Soft", "Normal", "Strong"], "default": 2,
+      "comment": "Beams of sunlight in the air, and under water."
+    },
+    "CORNER_SHADOWS": {
+      "page": "Light", "label": "Corner shadows", "values": [true, false],
+      "comment": "Soft darkness where blocks meet and under grass."
+    },
+    "SHADOWS": {
+      "page": "Light", "label": "Shadow detail", "values": [1024, 2048, 4096], "labels": ["Low", "Normal", "High"], "default": 2048,
+      "comment": "How sharp the edges of shadows are. High needs 150 MB more graphics memory than Normal."
+    },
+    "FAR_SHADOWS": {
+      "page": "Light", "label": "Far shadows", "values": [true, false],
+      "comment": "Off: shadows end 72 blocks away. A little faster."
+    },
+    "TORCHES": {
+      "page": "Light", "label": "Torchlight", "values": [0, 1, 2], "labels": ["White", "Soft", "Golden"], "default": 1,
+      "comment": "The colour of light from torches, lamps and lava."
+    },
+    "GLOW": {
+      "page": "Light", "label": "Glow", "values": [0, 1, 2, 3], "labels": ["Off", "Soft", "Normal", "Strong"], "default": 2,
+      "comment": "A shimmer around everything bright."
+    },
+    "GLOWING_PARTS": {
+      "page": "Light", "label": "Glowing ores", "values": [0, 1, 2, 3], "labels": ["Off", "Soft", "Normal", "Strong"], "default": 2,
+      "comment": "The veins of ores shine in the dark, and so do parts of ancient debris, amethyst, candles, Nether plants and the like."
+    },
+    "PORTAL_GLOW": {
+      "page": "Light", "label": "Portal glow", "values": [0, 1, 2, 3], "labels": ["Off", "Soft", "Normal", "Strong"], "default": 2,
+      "comment": "Portals shine in their own colour: purple in Nether portals, sea green in End portals. For portals one can see through."
+    },
+    "SUN_PATH": {
+      "page": "Sky and weather", "label": "Sun at noon", "values": [-40, 0], "labels": ["Leaning", "Overhead"], "default": -40,
+      "comment": "Leaning: in the south, with shadows all day. Overhead: right above you, as in the game itself."
+    },
+    "CLOUDS": {"page": "Sky and weather", "label": "Clouds", "values": [true, false]},
+    "CLOUD_AMOUNT": {
+      "page": "Sky and weather", "label": "Cloud amount", "values": [0, 1, 2], "labels": ["Few", "Normal", "Many"], "default": 1
+    },
+    "FOG": {
+      "page": "Sky and weather", "label": "Haze", "values": [0, 1, 2], "labels": ["Light", "Normal", "Thick"], "default": 1,
+      "comment": "How much air hides what is far away. In the Nether and the End too."
+    },
+    "WIND": {
+      "page": "Sky and weather", "label": "Wind in plants", "values": [0, 1, 2, 3], "labels": ["None", "Light", "Normal", "Strong"], "default": 2,
+      "comment": "How much grass, leaves and water plants move."
+    },
+    "WAVES": {
+      "page": "Water", "label": "Waves", "values": [1, 2, 4], "labels": ["Calm", "Normal", "Rough"], "default": 2,
+      "comment": "How much the surface of water is bent. Boats and swimming stay the same."
+    },
+    "REFLECTIONS": {
+      "page": "Water", "label": "Landscape in water", "values": [true, false],
+      "comment": "Off: water, glass and ice mirror only the sky. Faster near water."
+    },
+    "BRIGHTNESS": {
+      "page": "Picture", "label": "Brightness", "values": [-2, -1, 0, 1, 2], "labels": ["-2", "-1", "0", "+1", "+2"], "default": 0, "slider": true,
+      "comment": "Of the whole picture. The game's own Brightness only changes dark places."
+    },
+    "COLORS": {"page": "Picture", "label": "Colours", "values": [0, 1, 2], "labels": ["Pale", "Normal", "Vivid"], "default": 1},
+    "SHARPNESS": {"page": "Picture", "label": "Sharpness", "values": [0, 1, 2, 3], "labels": ["Off", "Soft", "Normal", "Strong"], "default": 2}
+  },
+  "sunTilt": "SUN_PATH",
+  "jitter": true,
+  "replaces": ["sky", "clouds"],
+  "targets": {
+    "waves": {"format": "RGBA16F", "size": [512, 512], "wrap": "repeat", "mips": true},
+    "cloudMap": {"format": "RG16", "size": [1024, 1024], "wrap": "repeat"},
+    "cloudDetail": {"format": "R8", "size": [32, 32, 32], "wrap": "repeat"},
+    "skyTable": {"format": "RGBA16F", "size": [128, 64]},
+    "albedo": {"format": "RGBA8", "filter": "nearest", "clear": [0, 0, 0, 1]},
+    "surface": {"format": "RGBA8", "filter": "nearest", "clear": [0.5, 1, 0, 1]},
+    "material": {"format": "RG8UI", "clear": [0, 0, 0, 0]},
+    "corners": {"format": "RG16", "scale": 0.5},
+    "clouds": {"format": "RGBA16F", "scale": 0.5},
+    "scene": {"format": "R11F_G11F_B10F"},
+    "behind": {"format": "R11F_G11F_B10F"},
+    "rays": {"format": "R11F_G11F_B10F", "scale": 0.5},
+    "history": {"format": "RGBA16F", "keep": true},
+    "glow1": {"format": "R11F_G11F_B10F", "scale": 0.25},
+    "glow2": {"format": "R11F_G11F_B10F", "scale": 0.125},
+    "glow3": {"format": "R11F_G11F_B10F", "scale": 0.0625},
+    "glow4": {"format": "R11F_G11F_B10F", "scale": 0.03125},
+    "glow5": {"format": "R11F_G11F_B10F", "scale": 0.015625}
+  },
+  "shadows": {
+    "size": "SHADOWS",
+    "cascades": [
+      {"radius": 24, "entities": true},
+      {"radius": 72, "every": 4},
+      {"radius": 192, "every": 8, "if": "FAR_SHADOWS"}
+    ]
+  },
+  "geometry": {
+    "opaque": {
+      "vertex": "glsl/world.vert",
+      "fragment": "glsl/opaque.frag",
+      "outputs": ["albedo", "surface", "material"]
+    },
+    "forward": {
+      "vertex": "glsl/world.vert",
+      "fragment": "glsl/forward.frag",
+      "inputs": ["shadows", "solidDepth", "skyTable", "behind", "clouds", "cloudMap", "cloudDetail", "waves"],
+      "outputs": ["scene"]
+    },
+    "shadow": {
+      "vertex": "glsl/shadow.vert",
+      "fragment": "glsl/shadow.frag"
+    }
+  },
+  "passes": [
+    {"name": "waves", "stage": "setup", "fragment": "glsl/setup/waves.frag", "outputs": ["waves"]},
+    {"name": "cloud map", "stage": "setup", "fragment": "glsl/setup/cloud_map.frag", "outputs": ["cloudMap"]},
+    {"name": "cloud detail", "stage": "setup", "if": "MODE_HORIZONS", "fragment": "glsl/setup/cloud_detail.frag", "outputs": ["cloudDetail"]},
+
+    {"name": "sky", "stage": "start", "fragment": "glsl/sky_table.frag", "outputs": ["skyTable"]},
+
+    {"name": "corners", "stage": "lighting", "if": "CORNER_SHADOWS", "fragment": "glsl/corners.frag", "inputs": ["depth", "surface"], "outputs": ["corners"]},
+    {
+      "name": "clouds", "stage": "lighting", "if": "CLOUDS", "fragment": "glsl/clouds.frag",
+      "inputs": ["depth", "skyTable", "cloudMap", "cloudDetail"], "outputs": ["clouds"]
+    },
+    {
+      "name": "lighting", "stage": "lighting", "fragment": "glsl/lighting.frag",
+      "inputs": ["albedo", "surface", "material", "depth", "shadows", "skyTable", "corners", "clouds", "waves"], "outputs": ["scene"]
+    },
+    {"name": "behind", "stage": "lighting", "fragment": "glsl/behind.frag", "inputs": ["scene"], "outputs": ["behind"]},
+    {
+      "name": "portals", "stage": "lighting", "if": "portals", "fragment": "glsl/portals.frag",
+      "inputs": ["behind", "depth", "skyTable", "clouds"], "outputs": ["scene"]
+    },
+
+    {"name": "rays", "stage": "air", "if": "LIGHT_RAYS", "fragment": "glsl/rays.frag", "inputs": ["depth", "shadows"], "outputs": ["rays"]},
+    {
+      "name": "rays over", "stage": "air", "if": "LIGHT_RAYS", "fragment": "glsl/rays_over.frag", "blend": "add",
+      "inputs": ["rays", "depth"], "outputs": ["scene"]
+    },
+    {
+      "name": "smooth", "stage": "finish", "perWorld": true, "fragment": "glsl/smooth.frag",
+      "inputs": ["scene", "depth", "material", "historyPrevious"], "outputs": ["history"]
+    },
+    {"name": "glow 1", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_first.frag", "defines": {"TO": "glow1"}, "inputs": ["history"], "outputs": ["glow1"]},
+    {"name": "glow 2", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_down.frag", "defines": {"FROM": "glow1", "TO": "glow2"}, "inputs": ["glow1"], "outputs": ["glow2"]},
+    {"name": "glow 3", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_down.frag", "defines": {"FROM": "glow2", "TO": "glow3"}, "inputs": ["glow2"], "outputs": ["glow3"]},
+    {"name": "glow 4", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_down.frag", "defines": {"FROM": "glow3", "TO": "glow4"}, "inputs": ["glow3"], "outputs": ["glow4"]},
+    {"name": "glow 5", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_down.frag", "defines": {"FROM": "glow4", "TO": "glow5"}, "inputs": ["glow4"], "outputs": ["glow5"]},
+    {"name": "glow 4+", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_up.frag", "blend": "add", "defines": {"FROM": "glow5", "TO": "glow4"}, "inputs": ["glow5"], "outputs": ["glow4"]},
+    {"name": "glow 3+", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_up.frag", "blend": "add", "defines": {"FROM": "glow4", "TO": "glow3"}, "inputs": ["glow4"], "outputs": ["glow3"]},
+    {"name": "glow 2+", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_up.frag", "blend": "add", "defines": {"FROM": "glow3", "TO": "glow2"}, "inputs": ["glow3"], "outputs": ["glow2"]},
+    {"name": "glow 1+", "stage": "finish", "if": "GLOW", "fragment": "glsl/glow_up.frag", "blend": "add", "defines": {"FROM": "glow2", "TO": "glow1"}, "inputs": ["glow2"], "outputs": ["glow1"]},
+    {
+      "name": "picture", "stage": "finish", "perWorld": true, "fragment": "glsl/picture.frag",
+      "inputs": ["history", "glow1"], "outputs": ["screen"]
+    }
+  ],
+  "mobs": {
+    "crystal": ["end_crystal"], "charged": ["creeper"], "wither": ["wither"], "guardian": ["guardian"], "elder": ["elder_guardian"],
+    "flame": ["fireball", "small_fireball", "dragon_fireball", "experience_bottle"], "eye": ["eye_of_ender"],
+    "magma": ["magma_cube"], "dim": ["shulker_bullet"], "wind": ["wind_charge", "breeze_wind_charge", "breeze"]
+  },
+  "materials": {
+    "water": ["water", "bubble_column"],
+    "grass": ["grass_block"],
+    "leaves": ["#leaves", "vine", "cave_vines", "cave_vines_plant"],
+    "plant": [
+      "short_grass", "tall_grass", "fern", "large_fern", "dead_bush", "sweet_berry_bush", "crimson_roots", "warped_roots",
+      "hanging_roots", "#flowers", "#crops", "#saplings"
+    ],
+    "plant_top": [
+      "tall_grass[half=upper]", "large_fern[half=upper]", "sunflower[half=upper]", "lilac[half=upper]", "rose_bush[half=upper]",
+      "peony[half=upper]", "pitcher_plant[half=upper]"
+    ],
+    "water_plant": ["seagrass", "tall_seagrass", "kelp", "kelp_plant"],
+    "stalk": ["sugar_cane", "nether_sprouts", "brown_mushroom", "red_mushroom", "cobweb", "lily_pad"],
+    "glow": [
+      "lava", "fire", "soul_fire", "glowstone", "sea_lantern", "shroomlight", "beacon", "end_rod",
+      "ochre_froglight", "pearlescent_froglight", "verdant_froglight", "jack_o_lantern", "nether_portal"
+    ],
+    "ore": [
+      "gold_ore", "iron_ore", "copper_ore", "lapis_ore", "redstone_ore", "diamond_ore", "emerald_ore",
+      "deepslate_gold_ore", "deepslate_iron_ore", "deepslate_copper_ore", "deepslate_lapis_ore", "deepslate_redstone_ore",
+      "deepslate_diamond_ore", "deepslate_emerald_ore", "gilded_blackstone"
+    ],
+    "debris": ["ancient_debris"],
+    "vivid": [
+      "crying_obsidian", "respawn_anchor", "crimson_stem", "crimson_hyphae", "warped_stem", "warped_hyphae"
+    ],
+    "bright": [
+      "nether_gold_ore", "nether_quartz_ore", "crimson_fungus", "warped_fungus", "chorus_flower", "brewing_stand",
+      "medium_amethyst_bud", "large_amethyst_bud", "amethyst_cluster", "calibrated_sculk_sensor",
+      "structure_block", "jigsaw", "#candles[lit=true]",
+      "copper_bulb[lit=true]", "exposed_copper_bulb[lit=true]", "weathered_copper_bulb[lit=true]", "oxidized_copper_bulb[lit=true]",
+      "waxed_copper_bulb[lit=true]", "waxed_exposed_copper_bulb[lit=true]", "waxed_weathered_copper_bulb[lit=true]",
+      "waxed_oxidized_copper_bulb[lit=true]", "redstone_lamp[lit=true]"
+    ]
+  }
+}

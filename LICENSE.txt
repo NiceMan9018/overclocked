@@ -1,0 +1,27 @@
+Overclocked - shader pack for Aetherion Core
+Copyright (c) 2026 NiceMan9018. All Rights Reserved, except for what is
+allowed here.
+
+YOU MAY
+- download this shader pack from its official pages and use it in your own
+  game, in singleplayer worlds and on servers,
+- take and publish screenshots and videos made with it,
+- change its settings, and change its files for your own use only.
+
+MODPACKS
+You may include this shader pack in a modpack for Minecraft: Java Edition
+without asking first, if
+- the modpack's description page names "Overclocked by NiceMan9018" where
+  everyone can see it,
+- the shader pack's files are unchanged, this LICENSE.txt included (other
+  default settings are fine), and
+- you, as the author of the modpack, take care of problems that come from
+  including it there.
+
+WITHOUT WRITTEN PERMISSION FROM THE COPYRIGHT HOLDER YOU MAY NOT
+- upload or share it in any other way, or sell it,
+- publish changed versions of it, or
+- use its code or parts of it in another shader pack or project.
+
+The shader pack is provided as it is, without any warranty. The copyright
+holder is not liable for any damage that comes from using it.
