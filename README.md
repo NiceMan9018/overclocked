@@ -18,7 +18,7 @@ It is inspired by the look of Complementary Reimagined and Unbound. It contains 
 
 ## Speed
 
-In our tests at 1080p on an NVIDIA RTX 4050 it ran about three times as fast as Complementary. On a laptop from 2018 with built-in Intel graphics (UHD 620) it reached about 30 FPS.
+In our tests at 1080p on an NVIDIA RTX 4050 it ran about two and a half times as fast as Complementary. On a laptop from 2018 with built-in Intel graphics (UHD 620) it reached about 30 FPS.
 
 ## Install
 
